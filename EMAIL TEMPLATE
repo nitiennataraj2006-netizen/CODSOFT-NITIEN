@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Weekly Newsletter - Clone</title>
+  <style>
+    :root{
+      --peach:#fde6db;
+      --peach-2:#ffd9c8;
+      --accent:#ef5a18;
+      --dark:#222;
+      --muted:#7a7a7a;
+      --white:#ffffff;
+      --container:760px;
+      --radius:8px;
+      box-sizing: border-box;
+    }
+    *{box-sizing:inherit}
+    html,body{height:100%;margin:0;padding:0;font-family:Inter, 'Segoe UI', Roboto, Arial, sans-serif;background:#f3f3f3;color:var(--dark)}
+    .wrap{display:flex;align-items:center;justify-content:center;padding:40px 20px}
+    .card{width:100%;max-width:var(--container);background:var(--white);border-radius:6px;overflow:hidden;box-shadow:0 6px 20px rgba(20,20,20,0.06)}
+    .hero{background:var(--peach);padding:40px 48px;display:flex;gap:20px;align-items:flex-start}
+    .hero .left{flex:1}
+    .logo{width:56px;height:56px;border-radius:8px;background:linear-gradient(180deg,#ff6b19,#d84b00);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;margin-bottom:6px}
+    .newsletter-title{font-size:20px;font-weight:700;text-align:right;color:var(--dark);}
+    .headline{font-size:20px;margin:20px 0 8px;font-weight:700}
+    .lead{color:var(--muted);line-height:1.6;margin-bottom:18px;max-width:420px}
+    .cta{display:inline-block;background:var(--accent);color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700;box-shadow:0 6px 0 rgba(0,0,0,0.06)}
+    .hero .right{width:260px;display:flex;align-items:center;justify-content:center}
+    .illus img{max-width:100%;height:auto;border-radius:8px}
+    .angle{height:36px;background:var(--white);transform:skewY(-3deg);margin-top:-6px}
+    .features{background:var(--white);padding:36px 48px;text-align:center}
+    .kicker{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:0.08em;margin-bottom:10px}
+    .title{font-size:28px;font-weight:800;margin-bottom:28px}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;max-width:680px;margin:0 auto 24px;text-align:left}
+    .feature{display:flex;gap:14px;align-items:flex-start}
+    .feat-icon{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700}
+    .feat-icon.green{background:#2ecc71;color:#fff}
+    .feat-icon.orange{background:#f4a261;color:#fff}
+    .feat-icon.red{background:#f28b82;color:#fff}
+    .feat-icon.blue{background:#4aa3ff;color:#fff}
+    .feat-title{font-weight:700;margin-bottom:6px}
+    .feat-desc{color:var(--muted);font-size:14px;line-height:1.6}
+    .center-cta{margin:18px auto 0;display:flex;justify-content:center}
+    .footer{background:var(--peach-2);padding:28px 48px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .socials{display:flex;gap:14px;align-items:center}
+    .social{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#fff;text-decoration:none}
+    .small{color:var(--muted);font-size:13px;line-height:1.4;max-width:420px}
+    .unsubscribe{color:var(--dark);text-decoration:underline;font-size:13px}
+    @media (max-width:720px){
+      .hero{flex-direction:column;align-items:stretch;padding:28px}
+      .hero .right{width:100%;order:2}
+      .hero .left{order:1}
+      .grid{grid-template-columns:1fr}
+      .card{margin:0 6px}
+      .footer{flex-direction:column;align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <section class="hero">
+        <div class="left">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+            <div class="logo">BD</div>
+            <div class="newsletter-title">Weekly Newsletter</div>
+          </div>
+          <h2 class="headline">Don't miss out our <span style="font-weight:900">BIG</span> news!</h2>
+          <p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut augue nulla, mattis eget ante ac.</p>
+          <a href="#" class="cta" id="topCta">Go to your account!</a>
+        </div>
+        <div class="right illus">
+          <div class="newsletter-image">
+  <picture>
+    <!-- AVIF version -->
+    <source srcset="https://i.postimg.cc/7YJPN1fr/concept-newsletter-118813-9660.avif" type="image/avif">
+    <!-- Fallback JPEG version -->
+    <img src="https://i.postimg.cc/7YJPN1fr/concept-newsletter-118813-9660.jpg" alt="Weekly Newsletter">
+  </picture>
+</div>
+        </div>
+      </section>
+      <div class="angle"></div>
+      <section class="features">
+        <div class="kicker">NEW RELEASES</div>
+        <h3 class="title">Checkout our amazing features</h3>
+        <div class="grid">
+          <div class="feature">
+            <div class="feat-icon green">⏱</div>
+            <div>
+              <div class="feat-title">Timer</div>
+              <div class="feat-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</div>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feat-icon orange">📏</div>
+            <div>
+              <div class="feat-title">Measure tool</div>
+              <div class="feat-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</div>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feat-icon red">🎚</div>
+            <div>
+              <div class="feat-title">Slider</div>
+              <div class="feat-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</div>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feat-icon blue">👥</div>
+            <div>
+              <div class="feat-title">Users</div>
+              <div class="feat-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</div>
+            </div>
+          </div>
+        </div>
+        <div class="center-cta"><a href="#" class="cta" id="middleCta">Go to your account!</a></div>
+      </section>
+      <section class="footer">
+        <div class="socials">
+          <a class="social" href="#" aria-label="facebook">f</a>
+          <a class="social" href="#" aria-label="twitter">t</a>
+          <a class="social" href="#" aria-label="instagram">◎</a>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end">
+          <div class="small">You received this email because you signed up on our website or made a purchase from us.</div>
+          <a href="#" class="unsubscribe">Unsubscribe</a>
+        </div>
+      </section>
+    </div>
+  </div>
+  <script>
+    document.getElementById('topCta').addEventListener('click',function(e){
+      e.preventDefault();
+      document.querySelector('.features').scrollIntoView({behavior:'smooth'});
+    });
+    document.getElementById('middleCta').addEventListener('click',function(e){
+      e.preventDefault();
+      alert('Redirecting to your account...');
+    });
+  </script>
+</body>
+</html>
