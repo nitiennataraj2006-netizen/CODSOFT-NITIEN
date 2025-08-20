@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant Menu</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f8f8f8;
+      color: #333;
+    }
+
+    header {
+      background: #ff6b35;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+    }
+
+    .filter-buttons {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .filter-buttons button {
+      background: #ff6b35;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      margin: 5px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+
+    .filter-buttons button:hover {
+      background: #e85a2b;
+    }
+
+    .menu-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .menu-item {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: 0.3s;
+    }
+
+    .menu-item:hover {
+      transform: translateY(-5px);
+    }
+
+    .menu-item img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .menu-info {
+      padding: 15px;
+      text-align: center;
+    }
+
+    .menu-info h3 {
+      margin: 10px 0;
+      font-size: 1.2rem;
+      color: #ff6b35;
+    }
+
+    .menu-info p {
+      margin: 5px 0;
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    .price {
+      font-weight: bold;
+      color: #222;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🍴 Restaurant Menu</h1>
+    <p>Welcome to our restaurant</p>
+  </header>
+
+  <div class="filter-buttons">
+    <button onclick="filterMenu('all')">All</button>
+    <button onclick="filterMenu('starters')">Starters</button>
+    <button onclick="filterMenu('main')">Main Course</button>
+    <button onclick="filterMenu('desserts')">Desserts</button>
+    <button onclick="filterMenu('drinks')">Drinks</button>
+  </div>
+
+  <div class="menu-container" id="menu">
+    <!-- Starters -->
+    <div class="menu-item starters">
+      <img src="https://th.bing.com/th/id/R.fb2449c3d7eb47ec7273aa9780744d4a?rik=R3TohhXABg8DxA&riu=http%3a%2f%2fcdn2.tmbi.com%2fTOH%2fImages%2fPhotos%2f37%2f1200x1200%2fSummer-Vegetable-Soup_exps18529_HWS133216C07_11_2bC_RMS.jpg&ehk=Z7bq5RV015Ctmx1eQED9vCGaL6uWRrq4ZPUS90yyrus%3d&risl=&pid=ImgRaw&r=0" alt="Soup">
+      <div class="menu-info">
+        <h3>Tomato Soup</h3>
+        <p>Fresh and creamy tomato soup.</p>
+        <p class="price">₹120</p>
+      </div>
+    </div>
+
+    <div class="menu-item starters">
+      <img src="https://www.thespruceeats.com/thmb/wBEA32Y-CAQHr__lM53rVsEC9ow=/2500x1672/filters:fill(auto,1)/perfectgreensalad2500-5993ab28c412440011db26df.jpg" alt="Salad">
+      <div class="menu-info">
+        <h3>Green Salad</h3>
+        <p>Healthy mix of fresh veggies.</p>
+        <p class="price">₹150</p>
+      </div>
+    </div>
+
+    <!-- Main Course -->
+    <div class="menu-item main">
+      <img src="https://tse1.mm.bing.net/th/id/OIP.GUtzz3zgkImN3_ikBYuNfgHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Pizza">
+      <div class="menu-info">
+        <h3>Cheese Pizza</h3>
+        <p>Loaded with mozzarella and herbs.</p>
+        <p class="price">₹300</p>
+      </div>
+    </div>
+
+    <div class="menu-item main">
+      <img src="https://bing.com/th?id=OSK.0e44f7ffc7d834257d6005c5fd2fe9cb" alt="Pasta">
+      <div class="menu-info">
+        <h3>Alfredo Pasta</h3>
+        <p>Creamy white sauce pasta.</p>
+        <p class="price">₹280</p>
+      </div>
+    </div>
+
+    <!-- Desserts -->
+    <div class="menu-item desserts">
+      <img src="https://www.biggerbolderbaking.com/wp-content/uploads/2020/01/2-Ingredient-Ice-cream-Thumbnail-scaled.jpg" alt="Ice Cream">
+      <div class="menu-info">
+        <h3>Chocolate Ice Cream</h3>
+        <p>Rich chocolate scoop.</p>
+        <p class="price">₹100</p>
+      </div>
+    </div>
+
+    <div class="menu-item desserts">
+      <img src="https://thumbs.dreamstime.com/z/happy-birthday-cake-23416309.jpg" alt="Cake">
+      <div class="menu-info">
+        <h3>Cheesecake</h3>
+        <p>Classic creamy cheesecake.</p>
+        <p class="price">₹200</p>
+      </div>
+    </div>
+
+    <!-- Drinks -->
+    <div class="menu-item drinks">
+      <img src="https://tse3.mm.bing.net/th/id/OIP.Re7WHLgpMU2E8obQUJb-TAAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Coffee">
+      <div class="menu-info">
+        <h3>Cappuccino</h3>
+        <p>Hot and frothy coffee.</p>
+        <p class="price">₹120</p>
+      </div>
+    </div>
+
+    <div class="menu-item drinks">
+      <img src="https://tse1.mm.bing.net/th/id/OIP._kPKXKZ-Y8ppiE_x6_zVpgHaEy?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Juice">
+      <div class="menu-info">
+        <h3>Fresh Orange Juice</h3>
+        <p>100% fresh and healthy.</p>
+        <p class="price">₹90</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function filterMenu(category) {
+      let items = document.querySelectorAll(".menu-item");
+      items.forEach(item => {
+        if (category === "all" || item.classList.contains(category)) {
+          item.style.display = "block";
+        } else {
+          item.style.display = "none";
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
